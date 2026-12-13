@@ -1,0 +1,50 @@
+== Naive schedule (start when the window opens) ==
+Appliance         Start    End    kW        Allowed  Out
+--------------------------------------------------------
+Car charger       00:00  04:00   3.7    00:00-08:00    0
+Water pump        00:00  01:00   1.0    00:00-24:00    0
+Water heater      04:00  05:00   3.0    04:00-08:00    0
+Washing machine   08:00  10:00   2.0    08:00-22:00    0
+Dryer             08:00  09:00   2.5    08:00-23:00    0
+Iron              08:00  09:00   1.2    08:00-22:00    0
+Oven              11:00  12:00   2.0    11:00-20:00    0
+Dishwasher        13:00  15:00   1.5    13:00-24:00    0
+--------------------------------------------------------
+Cost: 4.3646 SAR   Load penalty: 20.00   Window penalty: 0.00   Peak load: 6.50 kW
+
+== Parameter tuning (5 seeds each) ==
+Experiment                               Mean cost     Best    Worst   Gens  Feasible
+Start (pop 100, mut 1/8, uniform)           3.7387   3.5832   4.0958   78.4      5/5
+Population 20                               4.4101   3.8491   5.3529   91.2      3/5
+Population 50                               3.9485   3.7213   4.2742   93.6      5/5
+Population 200                              3.6010   3.5616   3.6448   81.6      5/5
+Mutation rate 0 (no mutation)               4.2470   3.9694   4.5896   61.2      5/5
+Mutation rate 0.05                          3.8638   3.6258   4.0624   77.8      5/5
+Mutation rate 0.3                           3.5986   3.5480   3.6582  132.4      5/5
+One-point crossover                         3.7542   3.5669   3.9091  117.0      5/5
+No elitism                                  3.6453   3.5754   3.7278   92.2      5/5
+Tournament k = 2                            3.7105   3.6192   3.8073  117.8      5/5
+Tournament k = 5                            3.7596   3.6410   3.9537   90.8      4/5
+Final (pop 200, mut 0.3)                    3.5979   3.5754   3.6074  116.8      5/5
+
+== 10 seeds with the final settings ==
+Seed    Fitness  Cost SAR  Gens  Feasible  Time s
+   0   0.217407    3.5997   126      True    0.50
+   1   0.217407    3.5997   135      True    0.55
+   2   0.217042    3.6074   108      True    0.45
+   3   0.217042    3.6074    96      True    0.39
+   4   0.218560    3.5754   119      True    0.45
+   5   0.218334    3.5801   165      True    0.65
+   6   0.217407    3.5997   147      True    0.63
+   7   0.218277    3.5813    98      True    0.41
+   8   0.219219    3.5616   100      True    0.46
+   9   0.215520    3.6399    94      True    0.41
+Mean cost 3.5952, best 3.5616, worst 3.6399, all feasible: True
+
+== Brute force vs GA on 3 appliances ==
+Brute force: 884,736 schedules, 10.4 s, best [44, 40, 52], cost 1.6441, fitness 0.378207
+GA seed 0: best [44, 40, 52], cost 1.6441, 11,400 evaluations, 0.16 s, optimal: True
+GA seed 1: best [44, 40, 52], cost 1.6441, 12,200 evaluations, 0.16 s, optimal: True
+GA seed 2: best [44, 40, 52], cost 1.6441, 12,600 evaluations, 0.18 s, optimal: True
+GA seed 3: best [44, 40, 52], cost 1.6441, 11,400 evaluations, 0.17 s, optimal: True
+GA seed 4: best [44, 40, 52], cost 1.6441, 12,800 evaluations, 0.19 s, optimal: True
